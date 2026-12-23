@@ -24,4 +24,4 @@ Through this 14-day challenge, I will gradually build and improve StudyBuddy by 
 - Python
 - LangChain
 - Groq API
-- Git and GitHub
+- Git and GitHubgit add README.md
