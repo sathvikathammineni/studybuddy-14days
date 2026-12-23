@@ -25,3 +25,14 @@ Through this 14-day challenge, I will gradually build and improve StudyBuddy by 
 - LangChain
 - Groq API
 - Git and GitHubgit add README.md
+
+## Day 3 – Model Comparison and Selection
+
+- Installed Ollama and downloaded the Llama 3.2 model.
+- Compared three models: GPT-OSS 20B, GPT-OSS 120B and Llama 3.2.
+- Tested the same prompts and measured response times.
+- Learned the differences between cloud-based and locally running models.
+- Updated `get_llm()` to support both Groq and Ollama.
+- Successfully tested switching between both model providers.
+
+Conclusion:Learned how to compare AI models based on speed and answer quality and successfully integrated cloud and local model switching into StudyBuddy.
