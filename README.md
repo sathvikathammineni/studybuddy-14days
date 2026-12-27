@@ -36,3 +36,14 @@ Through this 14-day challenge, I will gradually build and improve StudyBuddy by 
 - Successfully tested switching between both model providers.
 
 Conclusion:Learned how to compare AI models based on speed and answer quality and successfully integrated cloud and local model switching into StudyBuddy.
+
+## Application Screenshots
+
+### StudyBuddy Chat
+![StudyBuddy Chat](screenshots/studybuddy_chat.jpeg)
+
+### Topic Explanation
+![StudyBuddy Explanation](screenshots/studybuddy_explaination.jpeg)
+
+### Flashcards
+![StudyBuddy Flashcards](screenshots/studybuddy_flashcards.jpeg)
