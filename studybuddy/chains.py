@@ -1,9 +1,10 @@
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from studybuddy.llm import get_llm
 
 # Day 5 imports
-from studybuddy.schemas import FlashcardSet, QuizQuestion, QuizSet
+from studybuddy.schemas import FlashcardSet, QuizSet
 
 llm = get_llm()
 
@@ -68,3 +69,19 @@ def make_quiz(topic):
             raise ValueError("Correct index must be between 0 and 3.")
 
     return result
+
+
+# ---------------- DAY 8 CODE ----------------
+
+# Prompt for summarising study notes
+summarise_prompt = ChatPromptTemplate.from_template(
+    "Summarise these study notes for a beginner "
+    "using clear and simple bullet points:\n\n{text}"
+)
+
+# Create summarisation chain
+summarise_chain = (
+    summarise_prompt
+    | llm
+    | StrOutputParser()
+)

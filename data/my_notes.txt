@@ -1,0 +1,21 @@
+Large Language Models (LLMs)
+
+A Large Language Model is an AI model trained using a large amount of text data.
+
+LLMs understand user prompts and generate human-like text responses.
+
+They work by predicting the next word or token based on the previous context.
+
+Common applications of LLMs include chatbots, text summarisation, translation, question answering, and code generation.
+
+Examples of popular LLMs include GPT, Llama, Gemini, and Claude.
+
+Advantages:
+- They can explain complex topics in simple language.
+- They can summarise large documents.
+- They can help with writing and coding.
+
+Limitations:
+- They may sometimes generate incorrect information.
+- They may produce biased answers.
+- Their responses should be checked for accuracy.
