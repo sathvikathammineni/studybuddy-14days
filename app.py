@@ -8,6 +8,7 @@ from studybuddy.chains import (
     summarise_chain
 )
 from studybuddy.loaders import load_all
+from studybuddy.rag import rag_chain, retriever
 
 
 # Page configuration
@@ -72,10 +73,9 @@ if st.sidebar.button("Flashcards"):
         st.sidebar.warning("Please enter a topic.")
 
 
-# Day 8: Summarise notes button
+# Summarise notes button
 if st.sidebar.button("Summarise my notes"):
     with st.spinner("Loading and summarising your notes..."):
-
         try:
             documents = load_all("data")
 
@@ -93,7 +93,9 @@ if st.sidebar.button("Summarise my notes"):
                 st.session_state.flashcards = None
 
             else:
-                st.sidebar.warning("No PDF or text files found in data folder.")
+                st.sidebar.warning(
+                    "No PDF or text files found in data folder."
+                )
 
         except Exception as e:
             st.error(f"Error while summarising notes: {e}")
@@ -118,11 +120,55 @@ if st.session_state.flashcards:
             st.write("**Answer:**", card.answer)
 
 
-# ---------------- DAY 8 SUMMARY ----------------
+# ---------------- SUMMARY ----------------
 
 if st.session_state.summary:
     st.subheader("Your Notes Summary")
     st.write(st.session_state.summary)
+
+
+# ---------------- DAY 11: ASK MY NOTES ----------------
+
+st.subheader("Ask my notes")
+
+question = st.text_input(
+    "Ask a question from your study materials",
+    placeholder="Example: What is a Large Language Model?"
+)
+
+if st.button("Get answer"):
+    if question.strip():
+        try:
+            with st.spinner("Searching your notes..."):
+                answer = rag_chain.invoke(question)
+                source_docs = retriever.invoke(question)
+
+            with st.expander("Answer and Sources", expanded=True):
+                st.write("**Answer:**")
+                st.write(answer)
+
+                st.write("**Sources used:**")
+
+                sources = set()
+
+                for doc in source_docs:
+                    source = doc.metadata.get(
+                        "source", "Unknown"
+                    )
+                    page = doc.metadata.get(
+                        "page", "Not available"
+                    )
+
+                    sources.add(f"{source} — Page {page}")
+
+                for source in sorted(sources):
+                    st.write(f"- {source}")
+
+        except Exception as e:
+            st.error(f"Error while searching notes: {e}")
+
+    else:
+        st.warning("Please enter a question.")
 
 
 # ---------------- CHAT SECTION ----------------

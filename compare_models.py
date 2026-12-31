@@ -19,7 +19,11 @@ models = {
     temperature=0.3,
     api_key=api_key
 ),
-
+    "Small Groq": ChatGroq(
+        model="llama-3.1-8b-instant",
+        temperature=0.3,
+        api_key=api_key
+    ),
     "Local Ollama": ChatOllama(
         model="llama3.2",
         temperature=0.3

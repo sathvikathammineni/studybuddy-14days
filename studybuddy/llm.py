@@ -24,7 +24,7 @@ def get_llm():
     elif provider == "ollama":
         return ChatOllama(
             model="llama3.2",
-            temperature=0.3
+            temperature=0
         )
 
     else:
